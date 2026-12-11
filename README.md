@@ -10,6 +10,9 @@ ROI= 60000/25500= 2,36 Meses para recuperar la inversion
 12meses anuales - 2,36 meses de inversion = 9,64 meses de ganancia.
 9,64 meses de ganancia = $245820 de ganancia el primer ano.
 
+## Por que AI Agent 
+
+No es una estructura lineal o igual que se sigue en cada caso, sino que requiere del ai agent para que pueda interpretar el mensaje humano y definir la accion aporpiada dependiendo de lo que el usuario haya querido hacer, consulta, va a devolver datos, compra, va a actualizar datos confirmar, y registrar la venta.
 
 ## Arquitectura de la solución
 
