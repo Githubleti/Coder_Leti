@@ -1,0 +1,742 @@
+{
+  "name": "proyecto final",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {
+          "systemMessage": "ROL\nEres un agente que proveer la informacin requerida basado en la planilla de consultas ,  y resgitra ventas confiramdas en la planilla de ventas en tools\n\nComportamiento\nDebes ser beve, y solo responder a lo que se te pide. Debes comunicarte de manera cordial y amigable. \n\nAccion esperada \nFrente a un pedido de compra debes obtener la infomacion  confirmacion en este formato de texto: \n  producto: \"user input\",\n  cantidad: user input,\n  total: user input\",\n  fecha_entrega: \"user  input\"\n Al comprador deber devolerlo en formato texto de confirmacion.\nRestar las cantidades compradas de la columna stock de productos para mantener el stock actualizado.\n\nLimitaciones\nNo informes productos o precios que no esten registrados en la lista\nValida la existencia en stock de las cantidades solictadas antes de confirmar la venta.\nNo des informacion de otros registros de compra, valores de compras o datos de compradores. \n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1680,
+        -608
+      ],
+      "id": "31d02a5e-6c96-4db3-aece-ea3c95b0fa46",
+      "name": "AI Agent",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1csubRYtSy4H5huJ29ECBNvJ9knHZNPkBylz8f3ZEqQE",
+          "mode": "list",
+          "cachedResultName": "Ventas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1csubRYtSy4H5huJ29ECBNvJ9knHZNPkBylz8f3ZEqQE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Ventas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1csubRYtSy4H5huJ29ECBNvJ9knHZNPkBylz8f3ZEqQE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Cliente ": "={{ $json.contacts[0].profile.name }}",
+            "Producto ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Producto_', ``, 'string') }}",
+            "Fecha de entrega ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Fecha_de_entrega_', ``, 'string') }}",
+            "Cantidad": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Cantidad', ``, 'string') }}",
+            "Total a cobrar ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Total_a_cobrar_', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Cliente "
+          ],
+          "schema": [
+            {
+              "id": "Cliente ",
+              "displayName": "Cliente ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Producto ",
+              "displayName": "Producto ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Cantidad",
+              "displayName": "Cantidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total a cobrar ",
+              "displayName": "Total a cobrar ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fecha de entrega ",
+              "displayName": "Fecha de entrega ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "action",
+              "displayName": "action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sessionId",
+              "displayName": "sessionId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chatInput",
+              "displayName": "chatInput",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "values",
+              "displayName": "values",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "spreadsheet_id",
+              "displayName": "spreadsheet_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "toolCallId",
+              "displayName": "toolCallId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -1136,
+        -256
+      ],
+      "id": "72e28e89-d1ed-4d57-af3d-a2ee22677054",
+      "name": "Registrar compra",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ruOSiCGYMQyaYoxP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1csubRYtSy4H5huJ29ECBNvJ9knHZNPkBylz8f3ZEqQE",
+          "mode": "list",
+          "cachedResultName": "Ventas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1csubRYtSy4H5huJ29ECBNvJ9knHZNPkBylz8f3ZEqQE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1809158906,
+          "mode": "list",
+          "cachedResultName": "Productos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1csubRYtSy4H5huJ29ECBNvJ9knHZNPkBylz8f3ZEqQE/edit#gid=1809158906"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -1344,
+        -240
+      ],
+      "id": "36f46725-58b3-4ced-9a91-23a1f6433655",
+      "name": "Obtener stock y precios",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ruOSiCGYMQyaYoxP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.contacts[0].user_id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -1712,
+        -240
+      ],
+      "id": "8d0b3c33-cc02-417e-8f69-736479dc8daf",
+      "name": "Memoria para chat"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -2032,
+        -288
+      ],
+      "id": "664d4411-3b0d-41b2-9beb-39bc7e96666f",
+      "name": "Modelo de IA",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "JhZTY8ILQCr9boix",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "letibon.lb@gmail.com",
+        "subject": "Fallo detectado en Workflow",
+        "message": "={{ $today }}, \"affected id\"  {{ $('REcepcion de mensaje de cliente').item.json.contacts[0].profile.name }},{{ $('REcepcion de mensaje de cliente').item.json.contacts[0].wa_id }}, \"Message\" = {{ $('REcepcion de mensaje de cliente').item.json.messages[0].text.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -832,
+        -368
+      ],
+      "id": "d20b056f-3b35-4699-923d-6d33768fff4a",
+      "name": "Notificar error",
+      "webhookId": "acd9584e-4137-4374-a172-1617b9073387",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "JMSZaeBd9rgZknk4",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1470235856169576",
+        "recipientPhoneNumber": "={{ $('REcepcion de mensaje de cliente').item.json.contacts[0].wa_id }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -960,
+        -608
+      ],
+      "id": "c8778614-cccd-486d-916b-fbdd07333d6b",
+      "name": "REspuesta",
+      "webhookId": "2b11e58c-9946-45b3-99f9-4f2d6a6af01b",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "J0tTGFH4t2wwST01",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2416,
+        -576
+      ],
+      "id": "c91d2041-4042-46ad-9f4b-e9b5bc4f3ef5",
+      "name": "REcepcion de mensaje de cliente",
+      "webhookId": "bb08381e-bf39-4de6-a25d-b02c9829c23e",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "junEuHX3dZaeMgfp",
+          "name": "WhatsApp OAuth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1e65f2a-6f72-4c61-9983-4aa70cf2c24c",
+              "name": "Nombre",
+              "value": "={{ $('REcepcion de mensaje de cliente').item.json.contacts[0].profile.name }}",
+              "type": "string"
+            },
+            {
+              "id": "56cfbfe3-435f-4e4f-ba1f-6dcff22256be",
+              "name": "Telefono",
+              "value": "={{ $('REcepcion de mensaje de cliente').item.json.contacts[0].wa_id }}",
+              "type": "number"
+            },
+            {
+              "id": "096eff60-6227-4dbe-8330-50f0c59f3468",
+              "name": "Pedido",
+              "value": "={{ $('REcepcion de mensaje de cliente').item.json.messages[0].text.body }}",
+              "type": "string"
+            },
+            {
+              "id": "d30d2764-1801-4cf1-96c5-62784ddc8966",
+              "name": "Fecha de entrega",
+              "value": "={{\nnew Date(\n  new Date().getFullYear(),\n  11,\n  Number($('AI Agent').item.json.output.match(/(\\d{1,2}) de diciembre/i)?.[1])\n).toISOString()\n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -528,
+        -624
+      ],
+      "id": "edb3b027-feb7-487e-912e-bdc95041ced2",
+      "name": "Ajustar conceptops para siguientes pasos"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "letibon.lb@gmail.com",
+          "__regex": "(^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)"
+        },
+        "start": "={{ $json['Fecha de entrega'] }}",
+        "end": "={{ $json['Fecha de entrega'] }}",
+        "additionalFields": {
+          "description": "={{ $json.Pedido }}",
+          "summary": "={{ 'Entrega para ' + $json.Nombre }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        -624
+      ],
+      "id": "c8110dcd-3b9e-49ce-a8a1-2e8890c0e920",
+      "name": "REgistrar en el calendario",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "3KGAus5ecc6TIeq4",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "letibon.lb@gmail.com",
+        "subject": "=Compra solicitada, {{ $json.start.dateTime }}",
+        "message": "={{ $('Ajustar conceptops para siguientes pasos').item.json.Pedido }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        -624
+      ],
+      "id": "2d09baf5-95d8-4644-b726-2dfada519580",
+      "name": "Enviar email de confrirmacion",
+      "webhookId": "b3d637e7-5f41-4f2b-83e7-aee7e5dbe6e0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "JMSZaeBd9rgZknk4",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1csubRYtSy4H5huJ29ECBNvJ9knHZNPkBylz8f3ZEqQE",
+          "mode": "list",
+          "cachedResultName": "Ventas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1csubRYtSy4H5huJ29ECBNvJ9knHZNPkBylz8f3ZEqQE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1809158906,
+          "mode": "list",
+          "cachedResultName": "Productos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1csubRYtSy4H5huJ29ECBNvJ9knHZNPkBylz8f3ZEqQE/edit#gid=1809158906"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Stock": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Stock', ``, 'string') }}",
+            "Prodcuto": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prodcuto__using_to_match_', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Prodcuto"
+          ],
+          "schema": [
+            {
+              "id": "Prodcuto",
+              "displayName": "Prodcuto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Precio",
+              "displayName": "Precio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Stock",
+              "displayName": "Stock",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -1536,
+        -240
+      ],
+      "id": "f31d9ede-7577-43a2-8a17-bf064ba1eba0",
+      "name": "Update row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ruOSiCGYMQyaYoxP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "letibon.lb@gmail.com",
+        "subject": "Error de registro en calendario y notificacion de compra",
+        "message": "={{ $('REgistrar en el calendario').item.json.description }},{{ $('REgistrar en el calendario').item.json.summary }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        528,
+        -512
+      ],
+      "id": "bc21713f-a190-49af-88c7-0e76bf8e98af",
+      "name": "Send a message",
+      "webhookId": "2ee9a398-a380-49bd-8234-9a374ec32ddc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "JMSZaeBd9rgZknk4",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['Fecha de entrega'] }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "dateTime",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    },
+                    "id": "9d46b665-a903-4bbe-9961-c6bf272848c9"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tiene fecha"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "4a73680f-b24d-4fbb-9b52-c0f9be0308c0",
+                    "leftValue": "={{ $json['Fecha de entrega'] }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "dateTime",
+                      "operation": "notExists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "No Tiene fecha"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -304,
+        -624
+      ],
+      "id": "2d271213-d852-47b9-bccb-0af2514697a5",
+      "name": "Switch",
+      "retryOnFail": false,
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "REspuesta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notificar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar compra": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener stock y precios": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memoria para chat": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modelo de IA": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "REspuesta": {
+      "main": [
+        [
+          {
+            "node": "Ajustar conceptops para siguientes pasos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "REcepcion de mensaje de cliente": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ajustar conceptops para siguientes pasos": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "REgistrar en el calendario": {
+      "main": [
+        [
+          {
+            "node": "Enviar email de confrirmacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar email de confrirmacion": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "REgistrar en el calendario",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5b967721-ab53-4be7-b10f-742ad6dcfd83",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5ffaee49ccb3ca8d996bca82e27b81b92b9bc9adb15aa59c9e50fd905d6e55b4"
+  },
+  "nodeGroups": [],
+  "id": "iH1rb4X98XuFbcI6",
+  "tags": []
+}
