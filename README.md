@@ -81,3 +81,6 @@ Esta decisión se basa en la necesidad de contar con disponibilidad permanente d
 Asimismo, no se considera la utilización del servicio cloud administrado de n8n, ya que se trata de una única automatización de complejidad relativamente baja, cuyos requerimientos de infraestructura son limitados y no justifican los costos asociados a una suscripción gestionada.
 
 La solución también será alojada en una infraestructura propia debido a que se manejarán datos de clientes e información operativa de la empresa, lo que permitirá mantener un mayor control sobre la seguridad, privacidad y gestión de la información.
+
+## Imagen
+<img width="770" height="250" alt="Screenshot 2026-12-10 220706" src="https://github.com/user-attachments/assets/4f26a2bf-4890-4983-be94-3eeb2c68479a" />
